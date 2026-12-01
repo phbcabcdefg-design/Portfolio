@@ -1,0 +1,174 @@
+@charset "UTF-8";
+
+/* ==========================================================================
+   ESTILOS — base global
+   Ordem de carga (header.jsp):
+     bootstrap.min.css → tokens.css → estilos.css → componentes.css → paginas.css
+   O Bootstrap continua fornecendo comportamento (modal, offcanvas, utilitários);
+   aqui a identidade visual é mapeada sobre as variáveis dele.
+   ========================================================================== */
+
+/* ---------- Ponte Bootstrap → tokens ---------- */
+:root,
+[data-bs-theme="dark"] {
+  --bs-body-bg: var(--background);
+  --bs-body-color: var(--text-primary);
+  --bs-body-font-family: var(--font-body);
+  --bs-secondary-color: var(--text-secondary);
+  --bs-border-color: var(--border);
+  --bs-border-radius: var(--radius-md);
+  --bs-link-color: var(--accent-text);
+  --bs-link-hover-color: #fff;
+  --bs-link-color-rgb: 165, 169, 255;
+  --bs-heading-color: var(--text-primary);
+  --bs-emphasis-color: #fff;
+  --bs-tertiary-bg: var(--surface);
+  --bs-secondary-bg: var(--surface-elevated);
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 1.25rem);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-regular);
+  line-height: 1.6;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+main {
+  flex: 1 0 auto;
+  padding-top: var(--header-h);
+}
+
+main:focus { outline: none; }
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-indent: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+a:hover { color: #fff; }
+
+img, svg { max-width: 100%; }
+img { display: block; height: auto; }
+
+ul, ol { margin: 0; padding: 0; }
+form { margin: 0; }
+
+::selection {
+  background: rgb(99 102 241 / 0.45);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+/* Scrollbar discreta */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface-overlay) transparent;
+}
+
+/* ---------- Layout utilitário ---------- */
+.shell {
+  width: min(100% - 2 * var(--gutter), var(--container-width));
+  margin-inline: auto;
+}
+
+.section { padding-block: var(--section-space); }
+.section--tight { padding-block: calc(var(--section-space) * 0.6); }
+
+.skip-link {
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: var(--z-skip);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface-overlay);
+  color: #fff;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.skip-link:focus { transform: translateY(0); }
+
+/* ---------- Ícones (um único conjunto: traço 1.75, pontas arredondadas) ---------- */
+.icon {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Movimento reduzido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Indicador de carregamento é informação, não decoração: continua girando, devagar. */
+  .is-loading::before {
+    animation-duration: 1.6s !important;
+    animation-iteration-count: infinite !important;
+  }
+}

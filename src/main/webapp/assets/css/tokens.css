@@ -1,0 +1,112 @@
+@charset "UTF-8";
+
+/* ==========================================================================
+   TOKENS — única fonte de verdade do design system.
+   Nenhum valor de cor, espaço, raio, sombra ou tempo deve aparecer
+   “solto” nos outros arquivos: sempre referencie uma variável daqui.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* ---------- Superfícies (do mais profundo ao mais elevado) ---------- */
+  --background-deep: #06070a;
+  --background: #0a0c11;
+  --surface: #10131a;
+  --surface-elevated: #161a23;
+  --surface-hover: #1c212c;
+  --surface-overlay: #1f2531;
+  --field: #0d1017;
+
+  /* ---------- Bordas ---------- */
+  --border: rgb(188 198 255 / 0.1);
+  --border-strong: rgb(188 198 255 / 0.18);
+
+  /* ---------- Texto (contrastes validados contra --background) ---------- */
+  --text-primary: #f4f5f9;   /* 17.9:1 */
+  --text-secondary: #b6bccb; /* 10.3:1 */
+  --text-muted: #8b93a5;     /*  6.3:1 */
+
+  /* ---------- Destaque ---------- */
+  --accent: #6366f1;
+  --accent-strong: #4f46e5;
+  --violet: #7c3aed;
+  --cyan: #38bdf8;
+  --accent-text: #a5a9ff;    /* links e ênfases sobre fundo escuro */
+  --accent-soft: rgb(99 102 241 / 0.14);
+  --gradient-accent: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+
+  /* ---------- Semânticas ---------- */
+  --success: #34d399;
+  --success-soft: rgb(52 211 153 / 0.12);
+  --danger: #f87171;
+  --danger-soft: rgb(248 113 113 / 0.12);
+  --warning: #fbbf24;
+  --info: var(--cyan);
+  --info-soft: rgb(56 189 248 / 0.12);
+
+  /* ---------- Tipografia ---------- */
+  --font-display: "Bricolage Grotesque", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Hanken Grotesk", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.375rem;
+  --fs-xl: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --fs-2xl: clamp(2rem, 1.5rem + 2vw, 3rem);
+  --fs-3xl: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+  --fs-hero: clamp(2.5rem, 1.2rem + 5.4vw, 5.5rem);
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-heavy: 800;
+
+  /* ---------- Espaçamento (base 4px) ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* ---------- Raios (variam conforme a hierarquia do componente) ---------- */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.125rem;
+  --radius-xl: 1.5rem;
+  --radius-pill: 999px;
+
+  /* ---------- Sombras ---------- */
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 12px 32px -16px rgb(0 0 0 / 0.7);
+  --shadow-raised: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 28px 64px -28px rgb(0 0 0 / 0.85);
+  --shadow-accent: 0 10px 28px -12px rgb(99 102 241 / 0.75);
+
+  /* ---------- Movimento ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 450ms;
+
+  /* ---------- Layout ---------- */
+  --container-width: 82.5rem;
+  --reading-width: 44rem;
+  --gutter: clamp(1rem, 0.4rem + 2.8vw, 2.5rem);
+  --header-h: 4.25rem;
+  --section-space: clamp(3.5rem, 2rem + 5vw, 6.5rem);
+
+  /* ---------- Camadas ---------- */
+  --z-header: 1020;
+  --z-skip: 2000;
+
+  /* ---------- Cores de “key art” gerada (posts sem imagem) ---------- */
+  --art-a-rgb: 79 70 229;
+  --art-b-rgb: 14 165 233;
+}
